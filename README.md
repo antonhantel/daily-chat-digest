@@ -32,9 +32,22 @@ cd <YOUR_PROJECT_NAME>
 # Step 3: Install the necessary dependencies.
 npm i
 
-# Step 4: Start the development server with auto-reloading and an instant preview.
+# Step 4: Set up environment variables for Supabase.
+# Copy .env.local.example to .env.local and fill in your Supabase credentials
+cp .env.local.example .env.local
+# Edit .env.local and add your:
+# - NEXT_PUBLIC_SUPABASE_URL
+# - NEXT_PUBLIC_SUPABASE_ANON_KEY
+
+# Step 5: Start the development server with auto-reloading and an instant preview.
 npm run dev
 ```
+
+**Important**: Make sure you have a Supabase project set up with the required tables:
+- `public.group_settings` - for chat/group configuration
+- `public.summaries` - for storing daily digests and chat summaries
+
+See the database schema in the project documentation for details.
 
 **Edit a file directly in GitHub**
 

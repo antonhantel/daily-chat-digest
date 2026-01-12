@@ -1,9 +1,9 @@
 import { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useNavigate } from "react-router-dom";
-import { 
-  MessageSquare, 
-  Calendar, 
+import {
+  MessageSquare,
+  Calendar as CalendarIcon,
   Filter,
   ChevronDown,
   PanelLeftOpen,
@@ -15,6 +15,8 @@ import ChatSidebar from "@/components/ChatSidebar";
 import DailyDigest from "@/components/DailyDigest";
 import ChatDetail from "@/components/ChatDetail";
 import SearchPanel from "@/components/SearchPanel";
+import { Calendar } from "@/components/ui/calendar";
+import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -59,17 +61,29 @@ const Dashboard = () => {
           </div>
 
           <div className="flex items-center gap-3">
-            {/* Date selector */}
-            <div className="flex items-center gap-2 px-3 py-2 bg-muted rounded-lg">
-              <Calendar className="w-4 h-4 text-muted-foreground" />
-              <span className="text-sm font-medium text-foreground">
-                {selectedDate.toLocaleDateString('en-US', { 
-                  month: 'short', 
-                  day: 'numeric',
-                  year: 'numeric'
-                })}
-              </span>
-            </div>
+            {/* Date selector with calendar picker */}
+            <Popover>
+              <PopoverTrigger asChild>
+                <Button variant="outline" size="sm" className="flex items-center gap-2">
+                  <CalendarIcon className="w-4 h-4 text-muted-foreground" />
+                  <span className="text-sm font-medium text-foreground">
+                    {selectedDate.toLocaleDateString('en-US', {
+                      month: 'short',
+                      day: 'numeric',
+                      year: 'numeric'
+                    })}
+                  </span>
+                </Button>
+              </PopoverTrigger>
+              <PopoverContent className="w-auto p-0" align="start">
+                <Calendar
+                  mode="single"
+                  selected={selectedDate}
+                  onSelect={(date) => date && setSelectedDate(date)}
+                  initialFocus
+                />
+              </PopoverContent>
+            </Popover>
 
             {/* Filter dropdown */}
             <DropdownMenu>
